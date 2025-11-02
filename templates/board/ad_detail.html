@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ ad.title }}{% endblock %}
+{% block content %}
+<h1>{{ ad.title }}</h1>
+<p><strong>Категория:</strong> {{ ad.category.name }}</p>
+<p>{{ ad.content|linebreaks }}</p>
+<hr>
+<h3>Отклики</h3>
+<ul>
+  {% for r in responses %}
+    <li>{{ r.author.username }}: {{ r.text }} {% if r.is_accepted %}(принят){% endif %}</li>
+  {% empty %}<li>Пока нет откликов</li>{% endfor %}
+</ul>
+{% if user.is_authenticated and user != ad.author %}
+  <h4>Откликнуться</h4>
+  <form method="post" action="{% url 'board:response_create' ad.pk %}">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Отправить</button>
+  </form>
+{% endif %}
+{% endblock %}

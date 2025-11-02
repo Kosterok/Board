@@ -1,0 +1,5 @@
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 24px; }
+nav a { margin-right: 12px; }
+.msg { padding: 10px; border-radius: 6px; margin: 8px 0; }
+.msg.success { background: #e7f7ed; border: 1px solid #b9e5c9; }
+.msg.error { background: #fde8e8; border: 1px solid #f5b5b5; }

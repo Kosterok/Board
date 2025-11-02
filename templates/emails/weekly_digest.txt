@@ -1,0 +1,8 @@
+{% include 'emails/email_base.txt' %}
+
+Еженедельный дайджест новых объявлений:
+{% for ad in ads %}
+ - {{ ad.title }} ({{ ad.category.name }}) — {{ site }}/board/ads/{{ ad.id }}/
+{% empty %}
+За неделю новых объявлений нет.
+{% endfor %}

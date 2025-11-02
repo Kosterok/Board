@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Отклики на мои объявления{% endblock %}
+{% block content %}
+<h1>Отклики на мои объявления</h1>
+<ul>
+  {% for r in responses %}
+    <li>
+      <strong>{{ r.ad.title }}</strong>: {{ r.text }} — {{ r.author.username }}
+      <a href="{% url 'board:accept_response' r.id %}">Принять</a>
+    </li>
+  {% empty %}
+    <li>Новых откликов нет</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Подтверждение e‑mail{% endblock %}
+{% block content %}
+<h1>Подтверждение e‑mail</h1>
+<p>Введите 6‑значный код, отправленный на вашу почту.</p>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Подтвердить</button>
+</form>
+{% endblock %}

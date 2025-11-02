@@ -1,0 +1,7 @@
+{% include 'emails/email_base.txt' %}
+
+На ваше объявление «{{ ad.title }}» поступил новый отклик от {{ response.author.username }}:
+
+"{{ response.text }}"
+
+Зайдите в личный кабинет, чтобы принять или отклонить отклик: {{ site }}/board/responses/moderation/

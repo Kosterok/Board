@@ -1,0 +1,5 @@
+{% include 'emails/email_base.txt' %}
+
+Новое объявление в категории «{{ category.name }}»:
+"{{ ad.title }}"
+Смотреть: {{ site }}/board/ads/{{ ad.id }}/

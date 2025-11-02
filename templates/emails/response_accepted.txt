@@ -1,0 +1,4 @@
+{% include 'emails/email_base.txt' %}
+
+Ваш отклик на объявление «{{ ad.title }}» был принят автором.
+Текст отклика: "{{ response.text }}"
